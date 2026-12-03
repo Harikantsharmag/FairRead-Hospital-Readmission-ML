@@ -1,0 +1,35 @@
+# FairRead - Python 3.11 or newer
+# Install with:  pip install -r requirements.txt
+# Exact versions used for the tested run are in requirements-lock.txt
+
+# Core
+numpy>=1.26
+pandas>=2.2
+pyyaml>=6.0
+joblib>=1.3
+pyarrow>=15
+
+# Machine learning
+scikit-learn>=1.5
+xgboost>=2.0
+lightgbm>=4.0             # optional model
+imbalanced-learn>=0.12    # SMOTE-NC comparison, oversampling for the MLP
+optuna>=3.6               # hyperparameter tuning
+
+# Explainability and fairness
+shap>=0.45
+fairlearn>=0.10
+
+# Statistics
+scipy>=1.11
+statsmodels>=0.14         # Holm correction
+
+# Visualisation
+matplotlib>=3.8
+
+# Demo
+streamlit>=1.35
+
+# Development
+pytest>=8.0
+ipykernel>=6.29
