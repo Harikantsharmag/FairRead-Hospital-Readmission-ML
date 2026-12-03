@@ -1,0 +1,113 @@
+# =====================================================================
+# FairRead - all project settings in one place.
+# Every script reads this file, so change settings HERE, not in code.
+# =====================================================================
+
+project:
+  name: FairRead
+  random_seed: 42
+  n_jobs: -1                     # -1 = use all CPU cores
+
+paths:
+  raw_data: data/raw/diabetic_data.csv
+  id_mapping: data/raw/IDS_mapping.csv     # optional; download from UCI to check codes
+  interim: data/interim/
+  processed: data/processed/
+  models: models/
+  metrics: results/metrics/
+  figures: results/figures/
+  logs: results/logs/
+
+data:
+  target_column: readmitted
+  positive_label: "<30"          # readmitted within 30 days = 1, everything else = 0
+  patient_id_column: patient_nbr
+  # Discharge disposition IDs meaning "expired" (11, 19, 20, 21) or "hospice" (13, 14).
+  # Verify against IDS_mapping.csv from the UCI download.
+  exclude_discharge_ids: [11, 13, 14, 19, 20, 21]
+  drop_columns: [encounter_id, weight, examide, citoglipton]   # ID, ~97% missing, constant, constant
+  invalid_gender_values: ["Unknown/Invalid"]
+
+fairness_groups:
+  # Sensitive attributes used for the fairness audit.
+  attributes: [race, gender, age_group]
+  min_group_size: 1000           # race groups smaller than this (cleaned data) merge into "Other";
+                                 # tiny groups have too few readmissions in the test set for stable recall
+  # Age bands follow Strack et al. (2014): 30 or younger, 30-60, older than 60
+  age_bins: [0, 30, 60, 100]
+  age_labels: ["<=30", "30-60", ">60"]
+
+features:
+  use_engineered: true           # ICD-9 grouping, utilisation score, medication-change count
+  use_demographics: true         # race, gender, age as model inputs (ablation A3 sets false)
+  onehot_min_frequency: 100      # rarer categories are grouped as "infrequent"
+  max_specialties: 15            # keep the 15 most common medical specialties, rest -> "Other"
+
+split:
+  test_size: 0.20                # 20% of PATIENTS held out (implemented as 1 of 5 grouped folds)
+  n_folds: 5                     # stratified, patient-grouped CV on the remaining 80%
+  n_repeats: 1                   # >1 repeats CV with new shuffles (more fold scores for t-tests)
+
+models:
+  proposed: xgboost
+  baseline: logistic_regression
+  core: [logistic_regression, random_forest, xgboost]
+  optional: [mlp, lightgbm]
+  run_optional: false            # set true to also train MLP and LightGBM
+  imbalance_method: class_weight # primary method; SMOTE-NC is run only as a comparison
+  run_smotenc_comparison: true
+
+# Default hyperparameters (used when tuning is skipped; tuning overwrites them)
+default_params:
+  logistic_regression: {C: 0.1}
+  random_forest: {n_estimators: 300, max_depth: 14, min_samples_leaf: 20, max_features: "sqrt"}
+  xgboost: {n_estimators: 400, learning_rate: 0.05, max_depth: 5, subsample: 0.8,
+            colsample_bytree: 0.6, min_child_weight: 5, reg_lambda: 1.0}
+  lightgbm: {n_estimators: 400, learning_rate: 0.05, num_leaves: 31, min_child_samples: 50,
+             subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.6}
+  mlp: {hidden_layer_sizes: [64, 32], alpha: 0.001, learning_rate_init: 0.001, max_iter: 60}
+
+tuning:
+  enabled: true
+  metric: roc_auc
+  cv_folds: 3                    # fewer folds during tuning to save time
+  n_trials:                      # Optuna trials per model
+    logistic_regression: 12
+    random_forest: 8
+    xgboost: 30
+    lightgbm: 20
+    mlp: 6
+  timeout_minutes: 20            # per model; tuning stops early if this is reached
+
+calibration:
+  method: isotonic               # isotonic or sigmoid (Platt scaling)
+  n_bins: 10
+
+threshold:
+  target_recall: 0.60            # SPEC-2
+
+stats:
+  alpha: 0.05
+  multiple_comparison: holm
+
+fairness:
+  mitigation_attribute: race     # attribute used by reweighing and ThresholdOptimizer
+  max_recall_gap: 0.05           # SPEC-4
+  max_cost_change: 0.05          # SPEC-5: relative change allowed in recall, precision, patients flagged
+  bootstrap_iterations: 1000
+
+shap:
+  n_samples: 2000                # test rows used for SHAP plots
+  top_k: 15
+
+error_analysis:
+  los_bins: [0, 3, 7, 14]
+  prior_visit_bins: [-1, 0, 2, 100]
+
+# Quick mode (python run_pipeline.py --quick) overrides for a fast check run
+quick:
+  tuning_trials: 2
+  rf_estimators: 100
+  xgb_estimators: 150
+  bootstrap_iterations: 200
+  run_smotenc_comparison: false
