@@ -1,0 +1,14 @@
+# GitHub Pages settings: turns this README into a public website that search engines can index.
+title: "FairRead: Fair & Explainable Hospital Readmission Prediction"
+description: "Fairness-aware machine learning project predicting 30-day hospital readmission of diabetic patients (UCI 130-US Hospitals) with XGBoost, SHAP explanations, a Fairlearn bias audit and a Streamlit demo. Humber Polytechnic IENG-4020."
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+author: Harikant Sharma and Aastha Mistry
+lang: en
+exclude:
+  - data/
+  - models/
+  - tests/
+  - .venv/

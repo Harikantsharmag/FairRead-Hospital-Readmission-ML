@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "FairRead: Fair and Explainable Prediction of 30-Day Hospital Readmission in Diabetic Patients"
+type: software
+authors:
+  - family-names: Sharma
+    given-names: Harikant
+    affiliation: Humber Polytechnic
+  - family-names: Mistry
+    given-names: Aastha
+    affiliation: Humber Polytechnic
+license: MIT
+keywords:
+  - machine learning
+  - hospital readmission
+  - diabetes
+  - healthcare
+  - fairness
+  - explainable AI
+  - XGBoost
+  - SHAP
+  - Fairlearn
+abstract: >-
+  FairRead predicts 30-day hospital readmission of diabetic patients on the UCI
+  Diabetes 130-US Hospitals dataset with patient-grouped validation, calibrated
+  XGBoost, SHAP explanations and a Fairlearn equal-opportunity audit with bias
+  mitigation. Educational research prototype; not for clinical use.
