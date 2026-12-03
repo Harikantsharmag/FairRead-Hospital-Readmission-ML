@@ -1,0 +1,20 @@
+{
+  "logistic_regression": {
+    "C": 0.017594678649531834
+  },
+  "random_forest": {
+    "n_estimators": 250,
+    "max_depth": 17,
+    "min_samples_leaf": 16,
+    "max_features": 0.2
+  },
+  "xgboost": {
+    "n_estimators": 550,
+    "learning_rate": 0.012584660219937848,
+    "max_depth": 7,
+    "subsample": 0.6112074214362492,
+    "colsample_bytree": 0.5852502078808761,
+    "min_child_weight": 16.176819139347554,
+    "reg_lambda": 8.314066252617751
+  }
+}

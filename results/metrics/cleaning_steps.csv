@@ -1,0 +1,4 @@
+step,rows_remaining,rows_removed
+Raw data,101766,0
+Removed expired / hospice discharges,99343,2423
+Removed invalid gender rows,99340,3

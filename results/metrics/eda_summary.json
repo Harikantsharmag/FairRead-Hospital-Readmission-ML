@@ -1,0 +1,55 @@
+{
+  "raw_rows": 101766,
+  "raw_patients": 71518,
+  "clean_rows": 99340,
+  "clean_patients": 69987,
+  "positive_rate_raw": 0.11159915885462728,
+  "positive_rate_clean": 0.1138916851218039,
+  "dev_rows": 79473,
+  "test_rows": 19867,
+  "missing_pct_raw": {
+    "race": 2.2,
+    "weight": 96.9,
+    "payer_code": 39.6,
+    "medical_specialty": 49.1,
+    "diag_1": 0.0,
+    "diag_2": 0.4,
+    "diag_3": 1.4
+  },
+  "group_sizes": {
+    "race": {
+      "Caucasian": 74220,
+      "AfricanAmerican": 18772,
+      "Unknown": 2232,
+      "Other": 2099,
+      "Hispanic": 2017
+    },
+    "gender": {
+      "Female": 53454,
+      "Male": 45886
+    },
+    "age_group": {
+      ">60": 66410,
+      "30-60": 30431,
+      "<=30": 2499
+    }
+  },
+  "group_readmission_rate": {
+    "race": {
+      "AfricanAmerican": 0.1145,
+      "Caucasian": 0.1153,
+      "Hispanic": 0.1051,
+      "Other": 0.0996,
+      "Unknown": 0.0842
+    },
+    "gender": {
+      "Female": 0.1146,
+      "Male": 0.113
+    },
+    "age_group": {
+      "30-60": 0.1024,
+      "<=30": 0.1116,
+      ">60": 0.1193
+    }
+  }
+}

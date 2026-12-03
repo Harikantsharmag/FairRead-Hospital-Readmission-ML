@@ -1,0 +1,48 @@
+feature,label,mean_abs_shap
+number_inpatient,Prior inpatient visits,0.21680851
+discharge_disposition_id,Discharge destination,0.2124529
+service_utilization,Total prior visits,0.111243784
+payer_code,Payer (insurance) code,0.06076334
+diag_1_group,Primary diagnosis,0.05903294
+number_diagnoses,Number of diagnoses,0.053685013
+age_years,Age,0.05131533
+time_in_hospital,Days in hospital,0.04028462
+num_lab_procedures,Number of lab tests,0.039118655
+specialty_grouped,Admitting specialty,0.03696168
+n_meds_used,Diabetes meds prescribed,0.034820992
+num_medications,Number of medications,0.031690568
+diag_2_group,Secondary diagnosis,0.027633239
+insulin,Insulin,0.026348637
+diag_3_group,Additional diagnosis,0.025711665
+metformin,Metformin,0.023286799
+diabetesMed,On diabetes medication,0.023270007
+number_emergency,Prior emergency visits,0.01945999
+A1Cresult,HbA1c result,0.018585684
+n_med_changes,Diabetes meds changed,0.01846269
+gender,Gender,0.016550142
+num_procedures,Number of procedures,0.016172325
+number_outpatient,Prior outpatient visits,0.015370169
+admission_source_id,Admission source,0.015345465
+admission_type_id,Admission type,0.01433913
+glimepiride,Glimepiride,0.010326595
+race,Race,0.008260372
+glipizide,Glipizide,0.0069226613
+pioglitazone,Pioglitazone,0.006592372
+glyburide,Glyburide,0.003134321
+change,Medication changed,0.0028885643
+rosiglitazone,Rosiglitazone,0.0018700788
+max_glu_serum,Glucose serum test,0.0015486937
+glyburide-metformin,Glyburide-metformin,0.0007528454
+repaglinide,Repaglinide,0.0005630321
+acarbose,Acarbose,0.0004499441
+nateglinide,Nateglinide,0.00019000842
+chlorpropamide,Chlorpropamide,0.0
+acetohexamide,Acetohexamide,0.0
+tolbutamide,Tolbutamide,0.0
+glimepiride-pioglitazone,Glimepiride-pioglitazone,0.0
+troglitazone,Troglitazone,0.0
+tolazamide,Tolazamide,0.0
+miglitol,Miglitol,0.0
+glipizide-metformin,Glipizide-metformin,0.0
+metformin-rosiglitazone,Metformin-rosiglitazone,0.0
+metformin-pioglitazone,Metformin-pioglitazone,0.0

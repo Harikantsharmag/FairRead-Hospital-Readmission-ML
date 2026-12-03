@@ -1,0 +1,11 @@
+feature,label,value,shap
+number_inpatient,Prior inpatient visits,7,1.114305
+service_utilization,Total prior visits,8,0.32642844
+discharge_disposition_id,Discharge destination,1,-0.09243015
+admission_type_id,Admission type,8,-0.065930426
+diag_2_group,Secondary diagnosis,Diabetes,0.057605814
+number_emergency,Prior emergency visits,1,0.057604
+payer_code,Payer (insurance) code,Missing,0.044205256
+number_diagnoses,Number of diagnoses,9,0.033454143
+num_medications,Number of medications,18,0.03331087
+number_outpatient,Prior outpatient visits,0,0.032152418
