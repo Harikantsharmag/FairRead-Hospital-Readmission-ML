@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/sitemap.xml
