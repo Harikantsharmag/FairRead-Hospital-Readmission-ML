@@ -1,47 +1,22 @@
-<p align="center">
-  <img src="assets/banner.png" alt="FairRead: fair and explainable machine learning for 30-day hospital readmission prediction in diabetic patients" width="100%">
-</p>
+# FairRead: Hospital Readmission Prediction
 
-<h1 align="center">FairRead: Fair &amp; Explainable Hospital Readmission Prediction</h1>
+[![CI](https://github.com/Harikantsharmag/FairRead-Hospital-Readmission-ML/actions/workflows/ci.yml/badge.svg)](https://github.com/Harikantsharmag/FairRead-Hospital-Readmission-ML/actions/workflows/ci.yml)
 
-<p align="center">
-  <a href="https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/"><img alt="Live preview" src="https://img.shields.io/badge/Live_preview-Open_the_project_site-2ea44f?style=for-the-badge"></a>
-</p>
+About 11 of every 100 people with diabetes go back to hospital within 30 days of leaving. Staff can't phone everyone, so who should they call? FairRead is a machine learning project in Python that writes that list, explains each choice, and checks whether the list is fair to everyone.
 
-<p align="center">
-  A machine learning engineering project by <b>Harikant Sharma</b> and <b>Aastha Mistry</b>
-</p>
+By **Harikant Sharma** and **Aastha Mistry**, for a machine learning course at Humber Polytechnic in Toronto.
 
-<p align="center">
-  <b>A fairness-aware machine learning system that predicts 30-day hospital readmission for diabetic patients,<br>
-  explains every prediction with SHAP, and audits and reduces bias across race, gender and age.</b>
-</p>
+### [Open the live website](https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/)
 
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white">
-  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-ML%20pipeline-F7931E?logo=scikitlearn&logoColor=white">
-  <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-proposed%20model-1F7A70">
-  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-explainability-B9531A">
-  <img alt="Fairlearn" src="https://img.shields.io/badge/Fairlearn-fairness%20audit-14233A">
-  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-demo%20app-FF4B4B?logo=streamlit&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-19%20passing-2EA44F">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey">
-</p>
+It lets you make the phone calls yourself, then shows what FairRead does differently.
 
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#results-at-a-glance">Results</a> ·
-  <a href="#system-pipeline">Pipeline</a> ·
-  <a href="#fairness-audit-and-mitigation">Fairness</a> ·
-  <a href="#explainability-shap">Explainability</a> ·
-  <a href="#streamlit-demo-app">Demo app</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#project-structure">Structure</a> ·
-  <a href="#team">Team</a>
-</p>
+[![A small town of colourful houses at dusk, with a hospital on the hill and a few windows lit](assets/social_preview.png)](https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/)
 
-> **⚠️ Educational research prototype.** FairRead is a course project built on a public, de-identified research dataset.
-> It is **not** a clinically validated tool and must not be used for real patient care decisions.
+**In plain numbers, per 100 people:** phoning 40 at random reaches 4 or 5 of the 11 who go back. FairRead's 40 reach about 7. The other 33 calls go to people who were fine, so it is a helper and never the one who decides.
+
+[Results](#results-at-a-glance) | [Fairness](#fairness-audit-and-mitigation) | [What we learned](#what-we-learned) | [Run it](#quick-start) | [Who did what](#team)
+
+> **Not for medical use.** FairRead is a course project built on a public research dataset with names removed. It has not been tested in a hospital.
 
 ---
 
@@ -59,14 +34,14 @@ When a patient with diabetes returns to hospital within 30 days of discharge, it
 
 ### Key features
 
-- 🧹 **Leakage-safe data pipeline**: removes expired and hospice discharges, and splits by **patient** (not by row), so the same person never appears in both training and test data.
-- 🧠 **Three core models plus two optional ones**: Logistic Regression, Random Forest, XGBoost, MLP and LightGBM, all in one configurable registry.
-- 📈 **Rigorous evaluation**: ROC-AUC, PR-AUC, recall, precision, F1, Brier score and calibration curves, with a **Nadeau–Bengio corrected t-test**, a **DeLong test** and **Holm correction** for statistical significance.
-- ⚖️ **Fairness module**: Fairlearn audit, Kamiran–Calders reweighing, Fairlearn ThresholdOptimizer and group-specific thresholds, plus a cost-of-mitigation table.
-- 🔍 **Explainability**: SHAP TreeExplainer, with one-hot features summed back to the original clinical variables.
-- 🧪 **Ablation studies, a leakage-sensitivity experiment and error analysis**: shows which parts of the system matter and where the model fails.
-- 🖥️ **Interactive Streamlit app**: patient risk prediction with an explanation, a fairness dashboard and stress tests.
-- ♻️ **Reproducible**: one command runs the whole pipeline with fixed seeds, and 19 automated tests check it.
+- **Leakage-safe data pipeline**: removes expired and hospice discharges, and splits by **patient** (not by row), so the same person never appears in both training and test data.
+- **Three core models plus two optional ones**: Logistic Regression, Random Forest, XGBoost, MLP and LightGBM, all in one configurable registry.
+- **Rigorous evaluation**: ROC-AUC, PR-AUC, recall, precision, F1, Brier score and calibration curves, with a **Nadeau–Bengio corrected t-test**, a **DeLong test** and **Holm correction** for statistical significance.
+- **Fairness module**: Fairlearn audit, Kamiran–Calders reweighing, Fairlearn ThresholdOptimizer and group-specific thresholds, plus a cost-of-mitigation table.
+- **Explainability**: SHAP TreeExplainer, with one-hot features summed back to the original clinical variables.
+- **Ablation studies, a leakage-sensitivity experiment and error analysis**: shows which parts of the system matter and where the model fails.
+- **Interactive Streamlit app**: patient risk prediction with an explanation, a fairness dashboard and stress tests.
+- **Reproducible**: one command runs the whole pipeline with fixed seeds, and 19 automated tests check it.
 
 ---
 
@@ -219,7 +194,7 @@ The model depends heavily on a patient's history. It misses **67% of readmission
 
 ## Streamlit demo app
 
-The [project site](https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/) shows the results online. The Streamlit app runs on your own computer (see [Quick start](#quick-start)) and has three pages: **Patient risk** (prediction with a SHAP explanation), **Fairness dashboard** and **Stress tests** (missing values, extreme inputs, unseen categories).
+The [project site](https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/) explains the project online. The Streamlit app runs on your own computer (see [Quick start](#quick-start)) and has three pages: **Patient risk** (prediction with a SHAP explanation), **Fairness dashboard** and **Stress tests** (missing values, extreme inputs, unseen categories).
 
 <p align="center">
   <img src="assets/demo_prediction.png" alt="FairRead Streamlit demo showing a patient's readmission risk score and SHAP explanation" width="75%">
@@ -229,6 +204,15 @@ The [project site](https://harikantsharmag.github.io/FairRead-Hospital-Readmissi
   <img src="assets/demo_fairness.png" alt="FairRead fairness dashboard comparing recall across demographic groups" width="49%">
   <img src="assets/demo_stress.png" alt="FairRead stress-test page checking model behaviour on edge cases" width="49%">
 </p>
+
+---
+
+## What we learned
+
+- **One good result is not proof.** Our first run cut the race gap to 0.044. Ten more runs showed that was luck, so we now report the range.
+- **Fair and accurate are separate questions.** The overall score barely moved between runs, while the gap between groups moved a lot.
+- **More data can hurt.** Adding invented patients to balance the training set lowered the score from 0.68 to 0.60.
+- **Split by patient, not by visit.** 16,773 patients appear more than once, and the same person must not be in both training and testing.
 
 ---
 
@@ -287,7 +271,8 @@ FairRead-Hospital-Readmission-ML/
 ├── app/                     # Streamlit demo (3 pages)
 ├── notebooks/               # EDA and results review
 ├── tests/                   # pytest suite (synthetic data)
-├── results/                 # metrics tables and figures
+├── results/                 # metrics tables and figures (first_run.json holds the run quoted in the report)
+├── site/                    # the website and the script that draws it
 ├── assets/                  # README images
 └── docs/                    # proposal, report, presentation
 ```
@@ -311,7 +296,13 @@ After cleaning, **99,340 encounters** remain, with an **11.4%** 30-day readmissi
 
 ## Team
 
-Built by **Harikant Sharma** ([GitHub](https://github.com/Harikantsharmag), [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/), [portfolio](https://harikant.net)) and **Aastha Mistry** for **Machine Learning (IENG-4020)** at **Humber Polytechnic**, Toronto, Canada. Supervised by Prof. Weijing Ma, Ph.D., P.Eng. Fall 2026.
+Built for **Machine Learning (IENG-4020)** at **Humber Polytechnic** (formerly Humber College), Toronto. Supervised by Prof. Weijing Ma, Ph.D., P.Eng. Fall 2026.
+
+- **Harikant Sharma** ([GitHub](https://github.com/Harikantsharmag), [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/)) led the models, tuning, statistical tests, SHAP explanations and the Streamlit demo.
+- **Aastha Mistry** led the data cleaning, patient-grouped split and features, the error analysis, and the fairness audit and mitigation.
+- Both wrote the report and presented the project.
+
+An AI assistant helped draft parts of the code. Harikant added the website and the ten-run stability check later.
 
 ## References
 
@@ -331,10 +322,3 @@ If this project helps your work, please cite it using the **"Cite this repositor
 ## License
 
 The code is released under the [MIT License](LICENSE). The dataset belongs to its original authors (CC BY 4.0).
-
-<!-- If your course AI-tool policy requires a disclosure, add it here, for example:
-## Acknowledgements
-Parts of the code and documentation were drafted with help from an AI assistant and were reviewed, run and tested by the team.
--->
-
-<p align="center"><sub><b>Keywords:</b> machine learning project · hospital readmission prediction · diabetes · healthcare AI · fairness in machine learning · explainable AI · XGBoost · SHAP · Fairlearn · Streamlit · scikit-learn · responsible AI · Humber Polytechnic student project</sub></p>
