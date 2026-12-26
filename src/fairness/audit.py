@@ -17,9 +17,15 @@ import logging
 
 import numpy as np
 import pandas as pd
-from fairlearn.metrics import (MetricFrame, demographic_parity_difference, equalized_odds_difference,
-                               false_negative_rate, false_positive_rate, selection_rate,
-                               true_positive_rate)
+from fairlearn.metrics import (
+    MetricFrame,
+    demographic_parity_difference,
+    equalized_odds_difference,
+    false_negative_rate,
+    false_positive_rate,
+    selection_rate,
+    true_positive_rate,
+)
 from sklearn.metrics import brier_score_loss, precision_score, roc_auc_score
 
 log = logging.getLogger("pipeline")

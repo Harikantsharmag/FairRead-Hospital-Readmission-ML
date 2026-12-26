@@ -8,8 +8,7 @@ Accuracy is reported only for context: a model that always says
 import numpy as np
 import pandas as pd
 from sklearn.calibration import calibration_curve
-from sklearn.metrics import (average_precision_score, brier_score_loss, confusion_matrix,
-                             roc_auc_score)
+from sklearn.metrics import average_precision_score, brier_score_loss, confusion_matrix, roc_auc_score
 
 
 def classification_metrics(y_true, proba, threshold: float) -> dict:

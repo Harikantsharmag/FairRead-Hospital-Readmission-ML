@@ -87,17 +87,17 @@ class ShapExplainer:
         return out
 
 
-def plot_local_waterfall(expl: pd.DataFrame, path: str = None, ax=None, title=None):
+def plot_local_waterfall(expl: pd.DataFrame, path: str | None = None, ax=None, title=None):
     """Simple horizontal waterfall: base -> each feature -> final score (log-odds)."""
     base = expl.attrs["base_value"]
     other = expl.attrs["other_sum"]
-    items = list(zip([f"{l} = {v}" for l, v in zip(expl.label, expl.value)], expl.shap))[::-1]
+    items = list(zip([f"{label} = {value}" for label, value in zip(expl.label, expl.value)], expl.shap))[::-1]
     items = [("All other features", other)] + items
     own = ax is None
     if own:
-        fig, ax = plt.subplots(figsize=(8, 0.42 * len(items) + 1.2))
+        _, ax = plt.subplots(figsize=(8, 0.42 * len(items) + 1.2))
     start = base
-    for i, (lab, val) in enumerate(items):
+    for i, (_, val) in enumerate(items):
         color = "#C62828" if val > 0 else "#2E75B6"
         ax.barh(i, val, left=start, color=color, alpha=0.85, height=0.6)
         ax.text(start + val + (0.01 if val >= 0 else -0.01), i, f"{val:+.2f}", va="center",

@@ -14,6 +14,8 @@ Encoding (fitted on TRAINING data only, inside a scikit-learn Pipeline):
 - numeric -> standardised (helps Logistic Regression and the MLP; harmless for trees)
 - categorical -> one-hot, with rare categories grouped as 'infrequent'
 """
+import math
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -55,6 +57,8 @@ def icd9_group(code) -> str:
         x = float(code)
     except ValueError:
         return "Other"
+    if not math.isfinite(x):
+        return "Other"
     if 250 <= x < 251:
         return "Diabetes"
     if 390 <= x <= 459 or int(x) == 785:
@@ -80,7 +84,7 @@ def top_specialties(df: pd.DataFrame, cfg: dict) -> list:
     return list(counts.index[: cfg["features"]["max_specialties"]])
 
 
-def add_engineered_features(df: pd.DataFrame, cfg: dict, specialties: list = None) -> pd.DataFrame:
+def add_engineered_features(df: pd.DataFrame, cfg: dict, specialties: list | None = None) -> pd.DataFrame:
     """Add the engineered columns. Row-wise transforms (plus a fixed list of common
     specialties), so they are safe to apply before splitting."""
     df = df.copy()

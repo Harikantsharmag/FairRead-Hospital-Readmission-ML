@@ -11,7 +11,7 @@ import yaml
 
 def load_config(path: str = "configs/config.yaml", quick: bool = False) -> dict:
     """Read the YAML config. If quick=True, apply the fast 'quick' overrides."""
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     if quick:
         cfg = apply_quick_mode(cfg)
@@ -30,4 +30,8 @@ def apply_quick_mode(cfg: dict) -> dict:
     cfg["fairness"]["bootstrap_iterations"] = q["bootstrap_iterations"]
     cfg["models"]["run_smotenc_comparison"] = q["run_smotenc_comparison"]
     cfg["project"]["quick"] = True
+    # keep check runs away from the full results
+    for key in ("metrics", "figures"):
+        cfg["paths"][key] = cfg["paths"][key].replace("results/", "results/quick/", 1)
+    cfg["paths"]["models"] = os.path.join(cfg["paths"]["models"], "quick/")
     return cfg
