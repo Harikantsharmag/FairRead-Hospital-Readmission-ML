@@ -1,12 +1,18 @@
 # Website source
 
-- `main.js` builds `../app.js` (bundled with three.js). It imports `../hud.json`, so to rebuild, place `hud.json`
-  one folder above `main.js`, or change the import path.
-- `export_hud.py` writes `hud.json` from the project's own results (results/metrics, saved predictions).
-  Run from the project root after a full pipeline run: `PYTHONPATH=. python site/src/export_hud.py`
-  (change the output path at the bottom first).
+`index.html` and the pictures in `site/art/` are generated, so don't edit them by hand.
+
+| File | What it holds |
+|---|---|
+| `page.html` | The words and structure of the page |
+| `town.py` | Draws the houses, trees, hills and vans |
+| `build.py` | Puts the page together and writes the pictures |
+| `../site.css`, `../site.js` | Style and behaviour |
+
+Rebuild from the project folder:
 
 ```bash
-npm install three esbuild
-npx esbuild site/src/main.js --bundle --format=esm --minify --outfile=site/app.js
+python site/src/build.py
 ```
+
+The lamp posts read `results/metrics/fairness_stability.csv`, and the results table reads `results/metrics/test_metrics.csv`. The 100 example houses are a drawing that matches the test results: 11 people go back, 40 random calls reach 4 of them, and FairRead's 40 reach 7.

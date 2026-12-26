@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairRead: Hospital Readmission Prediction by Harikant Sharma</title>
+<meta name="description" content="FairRead by Harikant Sharma and Aastha Mistry of Humber Polytechnic: a Python machine learning project that predicts hospital readmission in diabetes and checks if it is fair.">
+<meta name="author" content="Harikant Sharma, Aastha Mistry">
+<meta name="theme-color" content="#a996d3">
+<link rel="canonical" href="https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FairRead">
+<meta property="og:title" content="FairRead by Harikant Sharma and Aastha Mistry">
+<meta property="og:description" content="100 people went home from hospital. About 11 will be back within 30 days, and you can phone only 40. Who do you call?">
+<meta property="og:url" content="https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/">
+<meta property="og:image" content="https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/assets/social_preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small town of colourful houses at dusk, with a hospital on the hill and a few windows lit">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="site/favicon.svg">
+<link rel="preload" href="site/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/site.css?v=1">
+<style>{{PALETTE}}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://github.com/Harikantsharmag#person","name":"Harikant Sharma","url":"https://github.com/Harikantsharmag","description":"Information Systems Engineering student at Humber Polytechnic in Toronto","affiliation":{"@type":"CollegeOrUniversity","name":"Humber Polytechnic","alternateName":"Humber College","url":"https://humber.ca"},"knowsAbout":["Machine learning","Python","Software testing","Data analysis","IT support"],"sameAs":["https://github.com/Harikantsharmag","https://www.linkedin.com/in/harikant-sharma-a05b2a240/"]},
+{"@type":"SoftwareSourceCode","@id":"https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/#code","name":"FairRead","description":"A machine learning project that predicts 30-day hospital readmission in people with diabetes, explains each prediction and checks it for fairness.","codeRepository":"https://github.com/Harikantsharmag/FairRead-Hospital-Readmission-ML","programmingLanguage":"Python","license":"https://opensource.org/licenses/MIT","keywords":"hospital readmission prediction, fairness in machine learning, explainable AI, diabetes, XGBoost, SHAP, Fairlearn, Streamlit, scikit-learn","author":[{"@id":"https://github.com/Harikantsharmag#person"},{"@type":"Person","name":"Aastha Mistry"}]},
+{"@type":"WebPage","url":"https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/","name":"FairRead: Hospital Readmission Prediction by Harikant Sharma","inLanguage":"en-CA","about":{"@id":"https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/#code"},"author":{"@id":"https://github.com/Harikantsharmag#person"},"primaryImageOfPage":"https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/assets/social_preview.png"}]}
+</script>
+</head>
+<body>
+{{DEFS}}
+<a class="skip" href="#later">Skip to what happened</a>
+<header class="s1" id="top">
+  <div class="title">
+    <h1>FairRead</h1>
+    <p class="lead">100 people with diabetes went home from hospital today. About 11 will be back within 30 days, and you can phone only 40. Who do you call?</p>
+    <p class="what">FairRead is a machine learning project in Python that writes the call list, then checks whether the list is fair to everyone.</p>
+    <p class="by">By <a href="https://www.linkedin.com/in/harikant-sharma-a05b2a240/">Harikant Sharma</a> and Aastha Mistry, for a machine learning course at Humber Polytechnic</p>
+  </div>
+  <div class="pad" id="pad">
+    <h2 id="padTitle">Your call list</h2>
+    <p id="say">Tap a house to phone the person inside. A lit window means you’ve called.</p>
+    <div id="counting"><div class="tally" id="tally" aria-hidden="true"></div><p class="left"><b id="left">40</b> <span id="word">calls left</span></p></div>
+    <div class="btns" id="playing"><button type="button" id="wait30">Let 30 days pass</button><button type="button" class="q" id="show">Show me</button></div>
+    <div class="btns" id="done" hidden><button type="button" id="next">Compare</button><button type="button" class="q" id="again">Play again</button></div>
+    <p class="vh" id="live" aria-live="polite"></p>
+  </div>
+  <div class="town">
+    <div class="scene" aria-hidden="true">{{SCENE}}</div>
+    <div class="houses" id="houses" role="group" aria-label="The town. Use the arrow keys to move between houses.">{{HOUSES}}</div>
+  </div>
+  {{BOTTOM1}}
+</header>
+<main>
+<p class="note">The town is a drawing. Its numbers come from testing FairRead on 19,867 real hospital stays from 1999 to 2008, with names removed. It is a student project and not for medical use.</p>
+
+<section class="s2" id="later">{{TOP31}}
+  <div class="intro"><h2>Thirty nights later</h2><p>The vans show the 11 people who went back to hospital. A lit window means they had been phoned first.</p></div>
+  <div class="two">
+    <div class="half"><picture><source media="(max-width:599px)" srcset="site/art/night-random-phone.svg" width="390" height="850"><img src="site/art/night-random.svg" width="720" height="880" loading="lazy" alt="The town at night with 40 lit houses. Only 4 of the 11 houses with an ambulance outside are lit."></picture>
+      <div class="cap"><h3>If you phone any 40</h3><p><b>4 of the 11</b> got a call. On average it’s 4 or 5.</p></div></div>
+    <div class="half fr"><picture><source media="(max-width:599px)" srcset="site/art/night-fairread-phone.svg" width="390" height="850"><img src="site/art/night-fairread.svg" width="720" height="880" loading="lazy" alt="The same town with a different 40 houses lit. This time 7 of the 11 houses with an ambulance outside are lit."></picture>
+      <div class="cap"><h3>If you use FairRead’s list</h3><p><b>7 of the 11</b> got a call. The other 4 were missed.</p></div></div>
+  </div>
+</section>
+<section class="plain"><p class="big">Same number of phone calls. More of the right people reached. But 33 of the 40 calls went to people who were fine, and 4 people were still missed, so FairRead is a helper and never the one who decides.</p></section>
+
+<section class="s3" id="streets">
+  <div class="head"><h2>Some streets were missed more often</h2>
+    <p>Now each street is one patient group, and every house is someone who went back to hospital. A fair list would light the same number of windows on every street. It didn’t.</p>
+    <div class="sw" role="group" aria-label="Choose a rule"><button type="button" class="q" id="one" aria-pressed="false">One rule for everyone</button><button type="button" id="each" aria-pressed="true">A rule for each street</button></div>
+    <p class="sm">A “rule” is how worried the model must be before it says “phone”. Easing it on the two streets that were missed most reaches 3 more people here, for about the same number of calls.</p></div>
+  <ul class="streets" id="rows">{{STREETS}}</ul>
+</section>
+
+<section class="s4" id="runs">{{TOP33}}
+  <picture><source media="(max-width:599px)" srcset="site/art/dawn-phone.svg" width="390" height="1130"><img class="dawn" src="site/art/dawn.svg" width="1440" height="1190" loading="lazy" alt=""></picture>
+  <div class="txt"><h2>Then we ran it ten times</h2>
+    <p>The headline in our report said the fix shrank the gap from 14 to 4. So we trained the same model ten more times and changed nothing but the random starting point. The gap got smaller <strong>every time</strong>, but never to 4 again. That first number was lucky, so we now report the range.</p>
+    <p class="key"><span class="k1"></span>Gap before the fix <span class="k2"></span>Gap after it</p>
+    <p class="sm">The gap is how many more people are missed, out of every 100 who go back, on the worst street than on the best.</p></div>
+  {{LAMPS}}
+</section>
+
+<section class="s5"><h2>What we tried</h2>
+  <p class="in">Each score says how well a model tells the two groups apart: 0.5 is a coin toss and 1 is perfect. Even our best is modest, and we say so.</p>
+  <div class="line"><img src="site/art/washing-line.svg" width="1440" height="560" loading="lazy" alt="">
+  <ul>
+    <li style="--c:#f3b58f;--r:-1.6deg;--y:6px"><i></i><i></i><h3>A simple formula</h3><b>0.66</b><p>Our starting point.</p></li>
+    <li style="--c:#a9c6bd;--r:1.1deg;--y:30px"><i></i><i></i><h3>A forest of yes-or-no questions</h3><b>0.67</b><p>A little better.</p></li>
+    <li style="--c:#c9b3dc;--r:-.8deg;--y:34px"><i></i><i></i><h3>Made-up patients</h3><b>0.60</b><p>We added invented examples to balance the data. It got worse, so we dropped it.</p></li>
+    <li style="--c:#ffd980;--r:1.5deg;--y:12px"><i></i><i></i><h3>Many small corrections</h3><b>0.68</b><p>Each step fixes the last one’s mistakes. FairRead uses this one.</p></li>
+  </ul></div>
+</section>
+
+<section class="s6"><h2>What this project shows</h2>
+  <dl><div><dt>Checking my own work</dt><dd>Repeating a good result ten times, then correcting the headline when it didn’t hold</dd></div>
+  <div><dt>Working with data</dt><dd>Cleaning 101,766 hospital records and making sure no patient appears in both training and testing</dd></div>
+  <div><dt>Software engineering in Python</dt><dd>One command runs everything, and 19 automatic tests guard it on GitHub</dd></div>
+  <div><dt>Clear explanations</dt><dd>A demo that shows why the model is worried about each person</dd></div></dl>
+  <div class="who"><h3>Who did what</h3>
+    <p><strong>Harikant Sharma</strong> led the models, the statistical tests, the explanations and the demo app. <strong>Aastha Mistry</strong> led the data work, the error analysis and the fairness check. We wrote the report and presented it together.</p>
+    <p>An AI assistant helped draft parts of the code. Another, Claude, built this website and the ten-run check under Harikant’s direction.</p></div>
+  <details><summary><span class="t">For engineers</span><span class="eng">XGBoost with isotonic calibration, patient-grouped cross-validation, SHAP, Fairlearn, bootstrap intervals, and the limits of the data.</span></summary>
+    <div class="deep">
+      <div class="full"><h3>Results on 19,867 unseen stays</h3>
+        <div class="scroll" tabindex="0" role="region" aria-label="Results table"><table><thead><tr><th scope="col">Model</th><th scope="col">ROC-AUC</th><th scope="col">PR-AUC</th><th scope="col">Recall</th><th scope="col">Precision</th><th scope="col">Flagged</th></tr></thead><tbody>
+{{RESULTS}}
+        </tbody></table></div>
+        <p>11.4% of stays end in a readmission, so a PR-AUC of 0.11 would be chance. Each cut-off was chosen on training data to reach a recall of 0.60.</p></div>
+      <div><h3>How it is tested</h3><p>All of a patient’s stays go to one side of the split, and cross-validation is grouped by patient too. The gain over logistic regression is significant in both a corrected t-test and DeLong’s test, after Holm adjustment.</p></div>
+      <div><h3>How the fairness check works</h3><p>The gap is the largest difference in recall between groups. Three fixes were compared: reweighing, Fairlearn’s ThresholdOptimizer, and separate thresholds per group. The page shows the last one. Over ten seeds its race gap fell from a median of 0.18 to 0.08.</p></div>
+      <div><h3>What it can’t do</h3><p>The three smallest race groups have only 37 to 45 readmissions in the test set, so their numbers move a lot. No method closed the age gap (about 0.18). The data is from US hospitals between 1999 and 2008, and nobody has tested this in a real hospital.</p></div>
+      <div><h3>How it explains itself</h3><p>SHAP values show what raised or lowered each risk. Earlier hospital stays and where the person went after leaving matter most. The Streamlit demo shows this for one patient at a time, and runs on your own computer.</p></div>
+      <p class="full links"><a href="https://github.com/Harikantsharmag/FairRead-Hospital-Readmission-ML#quick-start">Run it yourself</a><a href="https://github.com/Harikantsharmag/FairRead-Hospital-Readmission-ML/blob/main/results/summary.md">All results</a><a href="https://github.com/Harikantsharmag/FairRead-Hospital-Readmission-ML/blob/main/results/metrics/fairness_stability.csv">The ten runs</a></p>
+    </div></details>
+</section>
+</main>
+<footer>{{TOP35}}
+  <picture><source media="(max-width:599px)" srcset="site/art/day-phone.svg" width="390" height="930"><img src="site/art/day.svg" width="1440" height="860" loading="lazy" alt=""></picture>
+  <div class="bye"><h2>Thanks for stopping by</h2><p>Harikant Sharma, Bachelor of Engineering (Honours) student at Humber Polytechnic (formerly Humber College), Toronto. Graduating April 2027.</p>
+  <p class="links"><a href="https://github.com/Harikantsharmag/FairRead-Hospital-Readmission-ML">See the code</a><a href="docs/report/FairRead_Project_Report.pdf">Read the report</a><a href="https://www.linkedin.com/in/harikant-sharma-a05b2a240/">LinkedIn</a><a href="https://github.com/Harikantsharmag">More projects</a></p></div>
+</footer>
+<script src="site/site.js?v=1" type="module"></script>
+</body>
+</html>

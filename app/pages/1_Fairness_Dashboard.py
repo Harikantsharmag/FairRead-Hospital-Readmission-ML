@@ -38,7 +38,7 @@ ax.bar(x, t[metric], color="#2E75B6", alpha=0.85)
 if metric == "recall":
     err = np.vstack([t["recall"] - t["recall_ci_low"], t["recall_ci_high"] - t["recall"]])
     ax.errorbar(x, t["recall"], yerr=err, fmt="none", ecolor="#333", capsize=4)
-ax.set_xticks(x, [f"{g}\n(n={n:,}, readmitted={p:,})" for g, n, p in zip(t.group, t["count"], t["positives"])], fontsize=8)
+ax.set_xticks(x, [f"{g}\nn={n:,}\nreadmitted={p:,}" for g, n, p in zip(t.group, t["count"], t["positives"])], fontsize=8)
 ax.set_ylim(0, 1)
 ax.set_ylabel(metric)
 for s in ("top", "right"):
