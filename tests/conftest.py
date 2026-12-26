@@ -10,8 +10,8 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from src.features.build_features import MEDICATIONS  # noqa: E402
-from src.utils.config import load_config  # noqa: E402
+from src.features.build_features import MEDICATIONS
+from src.utils.config import load_config
 
 
 def make_synthetic_raw(n_patients=600, seed=0) -> pd.DataFrame:

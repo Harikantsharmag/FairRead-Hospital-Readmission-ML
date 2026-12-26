@@ -5,7 +5,6 @@ Owner: Harikant Sharma
 The SAME preprocessing as training is applied: age band -> years, engineered
 features with the saved list of common specialties, then the saved pipeline.
 """
-import numpy as np
 import pandas as pd
 
 from src.data.clean_data import ID_COLUMNS_AS_CATEGORY, age_band_to_years

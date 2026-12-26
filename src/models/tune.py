@@ -12,6 +12,7 @@ import time
 
 import numpy as np
 import optuna
+import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import roc_auc_score
 
@@ -70,7 +71,7 @@ def _fix(params: dict) -> dict:
     return p
 
 
-def tune_model(name, df, splits, cfg, num_cols, cat_cols, default_params: dict) -> tuple[dict, "pd.DataFrame"]:
+def tune_model(name, df, splits, cfg, num_cols, cat_cols, default_params: dict) -> tuple[dict, pd.DataFrame]:
     """Return (best params, table of all trials)."""
     tcfg = cfg["tuning"]
     n_trials = tcfg["n_trials"].get(name, 10)
@@ -104,13 +105,28 @@ def tune_model(name, df, splits, cfg, num_cols, cat_cols, default_params: dict) 
     return best, study.trials_dataframe()
 
 
-def _space_keys(name):
-    class _T:  # records parameter names without sampling
-        def __init__(self): self.keys = []
-        def suggest_float(self, k, *a, **kw): self.keys.append(k); return 0.5
-        def suggest_int(self, k, *a, **kw): self.keys.append(k); return 1
-        def suggest_categorical(self, k, choices): self.keys.append(k); return choices[0]
-    t = _T(); search_space(t, name); return t.keys
+def _space_keys(name) -> list:
+    """Names of the settings that search_space() tunes for this model."""
+    class Recorder:  # records parameter names without sampling
+        def __init__(self):
+            self.keys = []
+
+        def _record(self, key, value):
+            self.keys.append(key)
+            return value
+
+        def suggest_float(self, key, *args, **kwargs):
+            return self._record(key, 0.5)
+
+        def suggest_int(self, key, *args, **kwargs):
+            return self._record(key, 1)
+
+        def suggest_categorical(self, key, choices):
+            return self._record(key, choices[0])
+
+    recorder = Recorder()
+    search_space(recorder, name)
+    return recorder.keys
 
 
 def _default_extras(name, default_params):

@@ -14,6 +14,7 @@ ablation     Harikant   results/metrics/ablation.csv, leakage_sensitivity.csv
 errors       Aastha     results/metrics/error_slices.csv, failure_modes.txt, hardest_misses.csv
 shap         Aastha     results/metrics/shap_*.csv, figures
 report       Both       results/summary.md, models/final_model.joblib (bundle for the demo)
+stability    Harikant   results/metrics/fairness_stability.csv (extra stage, run it by name)
 """
 import logging
 import os
@@ -30,11 +31,18 @@ from src.evaluation.ablation import run_ablations
 from src.evaluation.error_analysis import run_error_analysis
 from src.evaluation.leakage_test import run_leakage_test
 from src.evaluation.metrics import calibration_table, classification_metrics
+from src.evaluation.stability import run_stability
 from src.evaluation.stats_tests import corrected_resampled_ttest, delong_test, holm_adjust
 from src.explain.shap_explain import run_shap
 from src.fairness.audit import audit
-from src.fairness.mitigation import (cost_table, fit_group_thresholds, fit_threshold_optimizer,
-                                     predict_group_thresholds, predict_threshold_optimizer, reweighing_weights)
+from src.fairness.mitigation import (
+    cost_table,
+    fit_group_thresholds,
+    fit_threshold_optimizer,
+    predict_group_thresholds,
+    predict_threshold_optimizer,
+    reweighing_weights,
+)
 from src.features.build_features import add_engineered_features, feature_lists, top_specialties
 from src.models.registry import MODEL_LABELS
 from src.models.threshold import threshold_table
@@ -90,11 +98,11 @@ def stage_data(cfg):
 
     sens = sensitive_frame(df)
     summary = {
-        "raw_rows": int(len(raw)), "raw_patients": int(raw["patient_nbr"].nunique()),
-        "clean_rows": int(len(df)), "clean_patients": int(df["patient_nbr"].nunique()),
+        "raw_rows": len(raw), "raw_patients": int(raw["patient_nbr"].nunique()),
+        "clean_rows": len(df), "clean_patients": int(df["patient_nbr"].nunique()),
         "positive_rate_raw": float((raw["readmitted"] == "<30").mean()),
         "positive_rate_clean": float(df["target"].mean()),
-        "dev_rows": int(len(splits["dev_idx"])), "test_rows": int(len(splits["test_idx"])),
+        "dev_rows": len(splits["dev_idx"]), "test_rows": len(splits["test_idx"]),
         "missing_pct_raw": {c: round(float(v) * 100, 1) for c, v in raw.isna().mean().items() if v > 0},
         "group_sizes": {a: sens[a].value_counts().to_dict() for a in sens.columns},
         "group_readmission_rate": {a: df.groupby(sens[a])["target"].mean().round(4).to_dict() for a in sens.columns},
@@ -376,8 +384,15 @@ def stage_report(cfg):
     log.info("Report | wrote results/summary.md and models/final_model.joblib")
 
 
+# ---------------------------------------------------------------- extra: stability
+def stage_stability(cfg):
+    df, splits = load_dataset(cfg)
+    table = run_stability(df, splits, cfg, _best_params(cfg))
+    save_table(table, _p(cfg, "metrics", "fairness_stability.csv"))
+
+
 STAGE_FUNCS = {
     "data": stage_data, "tune": stage_tune, "train": stage_train, "evaluate": stage_evaluate,
     "fairness": stage_fairness, "ablation": stage_ablation, "errors": stage_errors,
-    "shap": stage_shap, "report": stage_report,
+    "shap": stage_shap, "report": stage_report, "stability": stage_stability,
 }

@@ -1,9 +1,10 @@
 """Statistical tests, threshold selection and fairness helpers."""
 import numpy as np
+import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from src.evaluation.stats_tests import corrected_resampled_ttest, delong_test, holm_adjust
-from src.fairness.mitigation import reweighing_weights
+from src.fairness.mitigation import eo_gaps, fit_group_thresholds, predict_group_thresholds, reweighing_weights
 from src.models.threshold import select_threshold
 
 
@@ -53,3 +54,16 @@ def test_reweighing_makes_attribute_and_label_independent():
     rate_a = np.average(y[a == "A"], weights=w[a == "A"])
     rate_b = np.average(y[a == "B"], weights=w[a == "B"])
     assert abs(rate_a - rate_b) < 1e-9
+
+
+def test_group_thresholds_give_every_group_the_target_recall():
+    rng = np.random.default_rng(4)
+    a = rng.choice(["A", "B"], 6000, p=[.8, .2])
+    y = (rng.random(6000) < 0.3).astype(int)
+    p = np.clip(0.3 * y + rng.random(6000) * 0.6 - 0.15 * (a == "B"), 0, 1)   # group B is scored lower
+    sens = pd.DataFrame({"race": a})
+    before = eo_gaps(y, (p >= select_threshold(y, p, 0.6)).astype(int), sens)["eo_gap_race"]
+    th = fit_group_thresholds(p, y, a, 0.6, fallback=0.5)
+    after = eo_gaps(y, predict_group_thresholds(th, p, a), sens)["eo_gap_race"]
+    assert before > 0.1
+    assert after < 0.02

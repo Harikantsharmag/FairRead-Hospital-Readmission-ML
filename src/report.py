@@ -30,7 +30,11 @@ def _md(df, cols=None, digits=4):
 
 def write_summary(cfg):
     m = cfg["paths"]["metrics"]
-    eda = json.load(open(os.path.join(m, "eda_summary.json"))) if os.path.exists(os.path.join(m, "eda_summary.json")) else {}
+    eda_path = os.path.join(m, "eda_summary.json")
+    eda = {}
+    if os.path.exists(eda_path):
+        with open(eda_path, encoding="utf-8") as f:
+            eda = json.load(f)
     test = _read(cfg, "test_metrics.csv")
     sig = _read(cfg, "significance_tests.csv")
     cost = _read(cfg, "fairness_mitigation_cost.csv")
@@ -53,7 +57,7 @@ def write_summary(cfg):
         specs.append(("SPEC-1", "ROC-AUC > baseline, p < 0.05 (Holm)", ok, detail))
     if test is not None:
         t = test[test.model == prop].iloc[0]
-        specs.append(("SPEC-2", "Recall >= %.2f" % cfg["threshold"]["target_recall"],
+        specs.append(("SPEC-2", f"Recall >= {cfg['threshold']['target_recall']:.2f}",
                       t["recall"] >= cfg["threshold"]["target_recall"], f"test recall {t['recall']:.3f} at threshold {t['threshold']:.3f}"))
         specs.append(("SPEC-3", "PR-AUC, F1, precision, recall reported", True, "see test_metrics.csv"))
     if gaps is not None:
@@ -95,17 +99,18 @@ def write_summary(cfg):
         "## 7. Leakage-sensitivity experiment", _md(leak),
         "## 8. Fairness: equal-opportunity gaps (test)", _md(gaps, ["method", "attribute", "eo_gap", "eo_gap_ci_low",
                                                                     "eo_gap_ci_high", "lowest_recall_group", "highest_recall_group"]),
-        "_Note: the bootstrap gap (max - min of group recalls) is biased upwards when groups are small, so a "
-        "confidence interval can sit above the point estimate. Read gaps together with group sizes "
-        "(fairness_by_group.csv)._\n",
+        ("_Note: the bootstrap gap (max - min of group recalls) is biased upwards when groups are small, so a "
+         "confidence interval can sit above the point estimate. Read gaps together with group sizes "
+         "(fairness_by_group.csv)._\n"),
         "## 9. Cost of mitigation (test)", _md(cost),
         "## 10. Failure modes (error analysis)",
     ]
     fm = os.path.join(m, "failure_modes.txt")
     if os.path.exists(fm):
-        lines += ["- " + l for l in open(fm, encoding="utf-8").read().splitlines()]
+        with open(fm, encoding="utf-8") as f:
+            lines += [f"- {line}" for line in f.read().splitlines()]
     lines += ["", "## 11. Top SHAP features", _md(shap_imp.head(10) if shap_imp is not None else None)]
     out = os.path.join(os.path.dirname(m.rstrip("/")), "summary.md")
     with open(out, "w", encoding="utf-8") as f:
-        f.write("\n".join(l for l in lines if l is not None))
+        f.write("\n".join(line for line in lines if line is not None))
     return out
