@@ -5,6 +5,14 @@
 <h1 align="center">FairRead: Fair &amp; Explainable Hospital Readmission Prediction</h1>
 
 <p align="center">
+  <a href="https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/"><img alt="Live preview" src="https://img.shields.io/badge/Live_preview-Open_the_project_site-2ea44f?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  A machine learning engineering project by <b>Harikant Sharma</b> and <b>Aastha Mistry</b>
+</p>
+
+<p align="center">
   <b>A fairness-aware machine learning system that predicts 30-day hospital readmission for diabetic patients,<br>
   explains every prediction with SHAP, and audits and reduces bias across race, gender and age.</b>
 </p>
@@ -15,7 +23,7 @@
   <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-proposed%20model-1F7A70">
   <img alt="SHAP" src="https://img.shields.io/badge/SHAP-explainability-B9531A">
   <img alt="Fairlearn" src="https://img.shields.io/badge/Fairlearn-fairness%20audit-14233A">
-  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-live%20demo-FF4B4B?logo=streamlit&logoColor=white">
+  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-demo%20app-FF4B4B?logo=streamlit&logoColor=white">
   <img alt="Tests" src="https://img.shields.io/badge/tests-16%20passing-2EA44F">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey">
 </p>
@@ -26,7 +34,7 @@
   <a href="#system-pipeline">Pipeline</a> ·
   <a href="#fairness-audit-and-mitigation">Fairness</a> ·
   <a href="#explainability-shap">Explainability</a> ·
-  <a href="#live-demo">Demo</a> ·
+  <a href="#streamlit-demo-app">Demo app</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#project-structure">Structure</a> ·
   <a href="#team">Team</a>
@@ -193,9 +201,9 @@ The model depends heavily on a patient's history. It misses **66% of readmission
 
 ---
 
-## Live demo
+## Streamlit demo app
 
-The Streamlit app has three pages: **Patient risk** (prediction with a SHAP explanation), **Fairness dashboard** and **Stress tests** (missing values, extreme inputs, unseen categories).
+The [project site](https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/) shows the results online. The Streamlit app runs on your own computer (see [Quick start](#quick-start)) and has three pages: **Patient risk** (prediction with a SHAP explanation), **Fairness dashboard** and **Stress tests** (missing values, extreme inputs, unseen categories).
 
 <p align="center">
   <img src="assets/demo_prediction.png" alt="FairRead Streamlit demo showing a patient's readmission risk score and SHAP explanation" width="75%">
@@ -287,7 +295,7 @@ After cleaning, **99,340 encounters** remain, with an **11.4%** 30-day readmissi
 
 ## Team
 
-Built by **Harikant Sharma** and **Aastha Mistry** for **Machine Learning (IENG-4020)** at **Humber Polytechnic**, Toronto, Canada. Supervised by Prof. Weijing Ma, Ph.D., P.Eng. Fall 2026.
+Built by **Harikant Sharma** ([GitHub](https://github.com/Harikantsharmag), [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/), [portfolio](https://harikant.net)) and **Aastha Mistry** for **Machine Learning (IENG-4020)** at **Humber Polytechnic**, Toronto, Canada. Supervised by Prof. Weijing Ma, Ph.D., P.Eng. Fall 2026.
 
 ## References
 
