@@ -118,7 +118,7 @@ patient = {**base, "age": age, "gender": gender, "race": race, "payer_code": pay
 res = predict_patient(patient, bundle)
 st.divider()
 m1, m2, m3 = st.columns(3)
-m1.metric("Calibrated 30-day readmission risk", f"{res['risk']:.1%}")
+m1.metric("Calibrated 30-day readmission risk", "under 1%" if res["risk"] < 0.01 else f"{res['risk']:.1%}")
 m2.metric("Decision", "HIGH RISK - plan follow-up" if res["high_risk"] else "Low risk")
 m3.metric("Risk band", risk_band(res["risk"], thr))
 base_rate = (tm["tp"] + tm["fn"]) / (tm["tp"] + tm["fn"] + tm["fp"] + tm["tn"])
