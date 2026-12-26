@@ -16,6 +16,9 @@ data/processed/*
 models/*
 !models/.gitkeep
 
+# Check runs (python run_pipeline.py --quick)
+results/quick/
+
 # Run logs
 results/logs/*
 !results/logs/.gitkeep

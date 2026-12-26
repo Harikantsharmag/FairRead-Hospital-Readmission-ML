@@ -14,7 +14,6 @@ Steps (each one is logged with the number of rows it removes):
 """
 import logging
 
-import numpy as np
 import pandas as pd
 
 log = logging.getLogger("pipeline")

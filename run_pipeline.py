@@ -8,10 +8,12 @@ FairRead - run the full pipeline with one command.
     python run_pipeline.py --skip-tuning        # use default parameters from config.yaml
 
 Stages, in order: data, tune, train, evaluate, fairness, ablation, errors, shap, report
+Extra stage, only run when asked for: stability (repeats training with 10 seeds)
+
+A --quick run saves to results/quick/ and models/quick/, so it never overwrites the full results.
 Owner: Harikant Sharma
 """
 import argparse
-import logging
 import sys
 import time
 
@@ -26,7 +28,7 @@ def main() -> None:
     ap.add_argument("--config", default="configs/config.yaml")
     ap.add_argument("--quick", action="store_true", help="fast check run")
     ap.add_argument("--stages", default=None, help="comma-separated list, e.g. 'fairness,shap'")
-    ap.add_argument("--from-stage", default=None, help="run this stage and every stage after it")
+    ap.add_argument("--from-stage", default=None, choices=STAGES, help="run this stage and every stage after it")
     ap.add_argument("--skip-tuning", action="store_true", help="use default parameters")
     args = ap.parse_args()
 
@@ -44,7 +46,7 @@ def main() -> None:
         stages = STAGES
     unknown = [s for s in stages if s not in STAGE_FUNCS]
     if unknown:
-        sys.exit(f"Unknown stage(s): {unknown}. Choose from {STAGES}")
+        sys.exit(f"Unknown stage(s): {unknown}. Choose from {list(STAGE_FUNCS)}")
 
     log.info("FairRead pipeline started | stages=%s | quick=%s", stages, args.quick)
     t_all = time.time()

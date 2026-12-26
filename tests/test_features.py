@@ -2,15 +2,21 @@
 import numpy as np
 
 from src.data.clean_data import clean
-from src.features.build_features import (add_engineered_features, build_preprocessor, feature_lists,
-                                         icd9_group, original_feature_name)
+from src.features.build_features import (
+    add_engineered_features,
+    build_preprocessor,
+    feature_lists,
+    icd9_group,
+    original_feature_name,
+)
 
 
 def test_icd9_grouping_matches_strack_table2():
     cases = {"428": "Circulatory", "785": "Circulatory", "486": "Respiratory", "786.5": "Respiratory",
              "250.83": "Diabetes", "250": "Diabetes", "560": "Digestive", "787": "Digestive",
              "850": "Injury", "715": "Musculoskeletal", "599": "Genitourinary", "788": "Genitourinary",
-             "174": "Neoplasms", "V57": "Other", "E878": "Other", "Missing": "Missing", "042": "Other"}
+             "174": "Neoplasms", "V57": "Other", "E878": "Other", "Missing": "Missing", "042": "Other",
+             "v57": "Other", "XYZ": "Other", "inf": "Other", "": "Missing"}
     for code, group in cases.items():
         assert icd9_group(code) == group, code
 
