@@ -1,0 +1,14 @@
+{
+  "name": "fairread-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FairRead's website: 100 small figures that show who gets a phone call",
+  "author": "Harikant Sharma",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2021 --legal-comments=none --outfile=app.js"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

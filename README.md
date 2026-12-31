@@ -10,7 +10,7 @@ By **Harikant Sharma** and **Aastha Mistry**, for a machine learning course at H
 
 It lets you make the phone calls yourself, then shows what FairRead does differently.
 
-[![A small town of colourful houses at dusk, with a hospital on the hill and a few windows lit](assets/social_preview.png)](https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/)
+[![A white machine with 100 small figures on top. Forty glow violet, and the eleven people who came back to hospital stand at the front](assets/social_preview.png)](https://harikantsharmag.github.io/FairRead-Hospital-Readmission-ML/)
 
 **In plain numbers, per 100 people:** phoning 40 at random reaches 4 or 5 of the 11 who go back. FairRead's 40 reach about 7. The other 33 calls go to people who were fine, so it is a helper and never the one who decides.
 
@@ -41,7 +41,7 @@ When a patient with diabetes returns to hospital within 30 days of discharge, it
 - **Explainability**: SHAP TreeExplainer, with one-hot features summed back to the original clinical variables.
 - **Ablation studies, a leakage-sensitivity experiment and error analysis**: shows which parts of the system matter and where the model fails.
 - **Interactive Streamlit app**: patient risk prediction with an explanation, a fairness dashboard and stress tests.
-- **Reproducible**: one command runs the whole pipeline with fixed seeds, and 19 automated tests check it.
+- **Reproducible**: one command runs the whole pipeline with fixed seeds, and 26 automated tests check it.
 
 ---
 
@@ -234,7 +234,7 @@ pip install -r requirements.txt
 **3. Run the pipeline**
 
 ```bash
-pytest                                   # 19 automated checks (~10 s)
+pytest                                   # 26 automated checks (~10 s)
 python run_pipeline.py --quick           # fast check run (~5 min), saved to results/quick/
 python run_pipeline.py                   # full run with tuning (~30–90 min)
 streamlit run app/streamlit_app.py       # launch the demo
@@ -272,7 +272,7 @@ FairRead-Hospital-Readmission-ML/
 ├── notebooks/               # EDA and results review
 ├── tests/                   # pytest suite (synthetic data)
 ├── results/                 # metrics tables and figures (first_run.json holds the run quoted in the report)
-├── site/                    # the website and the script that draws it
+├── site/                    # the website (three.js) and the tools that build and check it
 ├── assets/                  # README images
 └── docs/                    # proposal, report, presentation
 ```

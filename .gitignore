@@ -30,3 +30,6 @@ Thumbs.db
 # Test / tool caches
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Website tools
+node_modules/
