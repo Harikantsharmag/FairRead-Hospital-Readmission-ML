@@ -98,7 +98,7 @@ thead th { font-weight: 500; color: var(--soft); border-top: 0; } th:first-child
 .live.loading .hero .copy { opacity: 1; }
 .live .copy :is(a, button, h1, h2, h3, p) { pointer-events: auto; }
 .live .copy.away :is(a, button, h1, h2, h3, p) { pointer-events: none; }
-.live .copy:focus-within { opacity: 1; }
+.live .copy:has(:focus-visible) { opacity: 1; }
 .live .mark { top: 14vh; } .live .end .mark { top: 32vh; } .live .fair .mark { top: 18vh; }
 .live .deep, .live .foot { pointer-events: auto; }
 .live .only3d { display: inline-flex; } .live .go.only3d { display: flex; } .live .lead.only3d { display: block; }
